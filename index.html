@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SihatChortoq – Sog'lom hayot sari</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* CSS Reset va asosiy stillar */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #f9fafb;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    
+    /* Hero section */
+    .hero {
+      background-color: #dbeafe;
+      padding: 4rem 1rem;
+    }
+    
+    .hero-container {
+      max-width: 56rem;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .hero-title {
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-bottom: 1rem;
+    }
+    
+    .hero-description {
+      font-size: 1.125rem;
+      color: #374151;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero-button {
+      display: inline-block;
+      background-color: #2563eb;
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+    
+    .hero-button:hover {
+      background-color: #1d4ed8;
+    }
+    
+    /* Sihatgohlar bo'limi */
+    .sihatgohlar {
+      padding: 3rem 1rem;
+    }
+    
+    .sihatgohlar-container {
+      max-width: 80rem;
+      margin: 0 auto;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .card {
+      background-color: #fff;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-image {
+      width: 100%;
+      height: 12rem;
+      object-fit: cover;
+    }
+    
+    .card-content {
+      padding: 1rem;
+    }
+    
+    .card-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    
+    .card-description {
+      font-size: 0.875rem;
+      color: #4b5563;
+      margin-bottom: 0.5rem;
+      /* Ko'p qatorli matnni cheklash uchun yaxshilangan usul */
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.4;
+      max-height: calc(1.4em * 3); /* line-height * qatorlar soni */
+    }
+    
+    .card-link {
+      color: #2563eb;
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+    
+    .card-link:hover {
+      text-decoration: underline;
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: #fff;
+      border-top: 1px solid #e5e7eb;
+      padding: 1.5rem;
+      text-align: center;
+      margin-top: 4rem;
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 640px) {
+      .hero-title {
+        font-size: 1.5rem;
+      }
+      
+      .hero-description {
+        font-size: 1rem;
+      }
+      
+      /* Mobil versiyada qatorlar sonini kamaytiramiz */
+      .card-description {
+        -webkit-line-clamp: 2;
+        max-height: calc(1.4em * 2);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR boshi -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">🏨 Chortoq Sihatgohlari</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Bosh sahifa</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sihatgohlar">Sihatgohlar</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html">Bron qilish</a></li>
+          <li class="nav-item"><a class="nav-link" href="admin-dashboard.html">Admin panel</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- NAVBAR tugadi -->
+
+  <!-- Hero section -->
+  <section class="hero">
+    <div class="hero-container">
+      <h2 class="hero-title">Chortoq sihatgohlari - Yagona platforma</h2>
+      <p class="hero-description">Hududingizdagi eng yaxshi sog'lomlashtirish maskanlarini toping va bron qiling!</p>
+      <a href="#sihatgohlar" class="hero-button">Sihatgohlarni ko'rish</a>
+    </div>
+  </section>
+
+  <!-- Sihatgohlar bo'limi -->
+  <section id="sihatgohlar" class="sihatgohlar">
+    <div class="sihatgohlar-container">
+      <h3 class="section-title">Sihatgohlar ro'yxati</h3>
+      <div class="cards-grid">
+
+        <!-- Sihatgoh Card 1 -->
+        <div class="card">
+          <img src="https://source.unsplash.com/400x250/?spa,health" alt="Nurafshon Sihatgohi binosi" class="card-image">
+          <div class="card-content">
+            <h4 class="card-title">Nurafshon Sihatgohi</h4>
+            <p class="card-description">Chortoq tumanining markazida joylashgan, zamonaviy jihozlar bilan ta'minlangan sog'lomlashtirish maskani. Keng va qulay xonalar, professional shifokorlar jamoasi.</p>
+            <a href="booking.html" class="card-link">Bron qilish →</a>
+          </div>
+        </div>
+
+        <!-- Sihatgoh Card 2 -->
+        <div class="card">
+          <img src="https://source.unsplash.com/400x250/?resort,nature" alt="Shifo Sihatgohi tabiati" class="card-image">
+          <div class="card-content">
+            <h4 class="card-title">Shifo Sihatgohi</h4>
+            <p class="card-description">Tog' yonbag'rida joylashgan, tinch va osoyishta joy. Tabiiy manbalardan foydalanadigan terapiyalar. Havosi toza, atrof-muhit go'zal.</p>
+            <a href="booking.html" class="card-link">Bron qilish →</a>
+          </div>
+        </div>
+
+        <!-- Sihatgoh Card 3 -->
+        <div class="card">
+          <img src="https://source.unsplash.com/400x250/?wellness,spa" alt="Oqtepa Sihatgohi xonalari" class="card-image">
+          <div class="card-content">
+            <h4 class="card-title">Oqtepa Sihatgohi</h4>
+            <p class="card-description">Yangi jihozlangan zamonaviy maskan. Professional shifokorlar va masaj mutaxassislari xizmati. Dam olish uchun ajoyib sharoitlar.</p>
+            <a href="booking.html" class="card-link">Bron qilish →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    &copy; 2025 SihatChortoq. Barcha huquqlar himoyalangan.
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

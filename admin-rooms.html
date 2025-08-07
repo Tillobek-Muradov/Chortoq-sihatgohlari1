@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Xonalarni boshqarish</title>
+  <style>
+    /* Asosiy stil */
+    :root {
+      --primary-color: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger-color: #dc2626;
+      --danger-hover: #b91c1c;
+      --gray-color: #6b7280;
+      --gray-light: #e5e7eb;
+      --white: #ffffff;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --radius: 0.375rem;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--primary-color);
+      padding: 1rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .navbar-brand {
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: white;
+    }
+
+    .navbar-nav {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 1rem;
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      padding: 0.5rem;
+    }
+
+    .nav-link:hover {
+      color: white;
+    }
+
+    .nav-link.active {
+      color: white;
+      font-weight: 500;
+    }
+
+    /* Konteyner */
+    .container {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    /* Sarlavha */
+    .title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Tugma */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-gray {
+      background-color: var(--gray-color);
+      color: var(--white);
+    }
+
+    /* Jadval */
+    .table-container {
+      overflow-x: auto;
+      background-color: var(--white);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      margin-top: 1rem;
+    }
+
+    .table {
+      width: 100%;
+      font-size: 0.875rem;
+      text-align: left;
+      border-collapse: collapse;
+    }
+
+    .table th {
+      background-color: var(--gray-light);
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+    }
+
+    .table td {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--gray-light);
+    }
+
+    .table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table tr:hover {
+      background-color: #f9fafb;
+    }
+
+    /* Action buttons */
+    .action-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Link-tugmalar */
+    .link-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      padding: 0.25rem;
+    }
+
+    .link-edit {
+      color: var(--primary-color);
+    }
+
+    .link-delete {
+      color: var(--danger-color);
+    }
+
+    .link-btn:hover {
+      opacity: 0.8;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background-color: var(--white);
+      width: 100%;
+      max-width: 32rem;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Forma elementlari */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius);
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-textarea {
+      min-height: 5rem;
+      resize: vertical;
+    }
+
+    /* Tugmalar guruhi */
+    .btn-group {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 1rem;
+        gap: 0.5rem;
+      }
+      
+      .container {
+        padding: 1.5rem 1rem;
+      }
+      
+      .table th,
+      .table td {
+        padding: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR boshi -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="admin-dashboard.html">🏨 Chortoq Sihatgohlari</a>
+    <ul class="navbar-nav">
+      <li><a class="nav-link" href="admin-dashboard.html">Dashboard</a></li>
+      <li><a class="nav-link" href="admin-bookings.html">Bronlar</a></li>
+      <li><a class="nav-link active" href="admin-rooms.html">Xonalar</a></li>
+      <li><a class="nav-link" href="admin-users.html">Foydalanuvchilar</a></li>
+      <li><a class="nav-link" href="admin-gallery.html">Galereya</a></li>
+      <li><a class="nav-link" href="admin-settings.html">Sozlamalar</a></li>
+    </ul>
+  </nav>
+  <!-- NAVBAR tugadi -->
+
+  <!-- Asosiy content -->
+  <div class="container">
+    <h1 class="title">🛏 Xonalarni boshqarish</h1>
+
+    <button onclick="openModal()" class="btn btn-primary mb-4">
+      ➕ Yangi xona qo'shish
+    </button>
+
+    <!-- Jadval -->
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Xona nomi</th>
+            <th>Tavsif</th>
+            <th>Narxi</th>
+            <th>Status</th>
+            <th>Amal</th>
+          </tr>
+        </thead>
+        <tbody id="roomList">
+          <!-- JavaScript orqali xona ro'yxati qo'shiladi -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="addRoomModal" class="modal">
+    <div class="modal-content">
+      <h2 class="modal-title">➕ Yangi xona qo'shish</h2>
+      <form onsubmit="addRoom(event)" id="roomForm">
+        <div class="form-group">
+          <label for="roomName" class="form-label">Xona nomi:</label>
+          <input type="text" id="roomName" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="roomDesc" class="form-label">Tavsif:</label>
+          <textarea id="roomDesc" class="form-input form-textarea"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="roomPrice" class="form-label">Narxi (so'm):</label>
+          <input type="number" id="roomPrice" class="form-input" required min="0">
+        </div>
+        <div class="form-group">
+          <label for="roomStatus" class="form-label">Status:</label>
+          <select id="roomStatus" class="form-input">
+            <option value="Bo'sh">Bo'sh</option>
+            <option value="Band">Band</option>
+          </select>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-gray" onclick="closeModal()">Bekor</button>
+          <button type="submit" class="btn btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Modal funksiyalari
+    function openModal() {
+      document.getElementById("addRoomModal").classList.add("active");
+    }
+    
+    function closeModal() {
+      document.getElementById("addRoomModal").classList.remove("active");
+      document.getElementById("roomForm").reset();
+    }
+
+    // Xonalarni boshqarish
+    const roomList = document.getElementById("roomList");
+    let roomCount = 0;
+
+    // Namuna ma'lumotlar
+    const sampleRooms = [
+      { name: "Standard", desc: "Oddiy xona, 2 kishilik", price: "350,000", status: "Bo'sh" },
+      { name: "Luxe", desc: "Keng va qulay xona", price: "500,000", status: "Band" }
+    ];
+
+    // Namuna xonalarni qo'shish
+    function loadSampleRooms() {
+      sampleRooms.forEach(room => {
+        addRoomToTable(room.name, room.desc, room.price, room.status);
+      });
+    }
+
+    // Xonani jadvalga qo'shish
+    function addRoomToTable(name, desc, price, status) {
+      roomCount++;
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${roomCount}</td>
+        <td>${name}</td>
+        <td>${desc}</td>
+        <td>${price} so'm</td>
+        <td>${status}</td>
+        <td>
+          <div class="action-buttons">
+            <button class="link-btn link-edit" title="Tahrirlash">✏️</button>
+            <button class="link-btn link-delete" title="O'chirish" onclick="deleteRoom(this)">🗑</button>
+          </div>
+        </td>
+      `;
+      roomList.appendChild(row);
+    }
+
+    // Xona qo'shish
+    function addRoom(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById("roomName").value;
+      const desc = document.getElementById("roomDesc").value;
+      const price = document.getElementById("roomPrice").value;
+      const status = document.getElementById("roomStatus").value;
+      
+      addRoomToTable(name, desc, price, status);
+      closeModal();
+    }
+
+    // Xonani o'chirish
+    function deleteRoom(button) {
+      if (confirm("Bu xonani rostdan ham o'chirmoqchimisiz?")) {
+        button.closest('tr').remove();
+        // Jadvaldagi raqamlarni yangilash
+        updateRoomNumbers();
+      }
+    }
+
+    // Jadvaldagi raqamlarni yangilash
+    function updateRoomNumbers() {
+      const rows = roomList.querySelectorAll('tr');
+      roomCount = 0;
+      rows.forEach((row, index) => {
+        row.cells[0].textContent = index + 1;
+        roomCount++;
+      });
+    }
+
+    // Dastur ishga tushganda namuna xonalarni yuklash
+    window.onload = loadSampleRooms;
+  </script>
+</body>
+</html>
